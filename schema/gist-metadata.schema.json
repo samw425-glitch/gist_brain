@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GistGhost Metadata",
+  "type": "object",
+  "properties": {
+    "origin_hydra": { "type": "string", "minLength": 1 },
+    "intent": { "type": "string", "minLength": 1 },
+    "priority": { "type": "string", "enum": ["low", "normal", "high", "critical"] },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "version": { "type": "string", "pattern": "^v?\\d+\\.\\d+\\.\\d+$" },
+    "parent_gist": { "type": ["string", "null"] },
+    "status": { "type": "string", "enum": ["new", "processing", "complete", "evolving"] }
+  },
+  "required": [
+    "origin_hydra",
+    "intent",
+    "priority",
+    "timestamp",
+    "version",
+    "status"
+  ],
+  "additionalProperties": true
+}
